@@ -1,0 +1,154 @@
+/* =========================================================
+   DASHBOARD.CSS · Taller Arce
+   Estilos EXCLUSIVOS de dashboard.html: las 2 tarjetas de datos
+   (Unidades en stock / Alertas), el gráfico de dona, y la lista
+   de "requieren reabastecimiento".
+   Va cargado JUNTO con styles.css (ese trae sidebar/topbar/botones).
+   ========================================================= */
+
+.stats-row {
+
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 14px;
+  margin-bottom: 20px;
+  max-width: 1100px;
+
+
+}
+ 
+.stat-card {
+  background-color: #171315;
+  border: 1px solid #262023;
+  border-radius: 10px;
+  padding: 16px 18px;
+}
+ 
+.stat-card span {
+  display: block;
+  font-size: 11px;
+  color: #6e6366;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+ 
+.stat-card strong { font-size: 21px; }
+.stat-card strong.warn { color: #e4392e; }
+.stat-card strong.ok { color: #3fbf7f; }
+
+/* =========================================================
+   DASHBOARD SIMPLE (dashboard.html)
+   Solo 2 tarjetas de datos + un gráfico semáforo (rojo/amarillo/verde)
+   ========================================================= */
+.stats-row-dashboard {
+  max-width: 700px;
+  margin: 0 auto 20px;
+  padding: 0 20px;
+  
+}
+
+.grafico-card {
+  margin: 0 0 20px;
+  padding: 20px;
+  background-color: #171315;
+  border: 1px solid #262023;
+  border-radius: 12px;
+  max-width: 1100px;
+}
+.grafico-card h3 {
+  margin: 0 0 18px;
+  font-size: 14px;
+  color: #8a7e81;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* ---------- gráfico de dona: estado del stock ---------- */
+.dona-wrap {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  flex-wrap: wrap;
+}
+.dona {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  position: relative;
+}
+.dona-hueco {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  background-color: #171315; /* mismo color que el fondo de .grafico-card */
+}
+.dona-leyenda {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.dona-leyenda-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13.5px;
+  color: #8a7e81;
+}
+.dona-leyenda-item strong {
+  color: #f4edea;
+  margin-left: 4px;
+}
+.dona-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.reabastecimiento {
+  margin: 0 0 20px;
+  border: 1px solid rgba(228, 57, 46, 0.35);
+  border-radius: 12px;
+  overflow: hidden;
+  max-width: 1100px;
+}
+.reabastecimiento-header {
+  background-color: rgba(228, 57, 46, 0.12);
+  color: #e4392e;
+  font-weight: bold;
+  font-size: 13.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  padding: 14px 20px;
+}
+.reabastecimiento-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 20px;
+  border-top: 1px solid #262023;
+  font-size: 13.5px;
+}
+.reabastecimiento-item .cod {
+  color: #6e6366;
+  font-family: monospace;
+  width: 65px;
+  flex-shrink: 0;
+}
+.reabastecimiento-item .nombre { flex: 1; }
+.reabastecimiento-item .stock-bajo {
+  color: #e6aa1e;
+  font-weight: bold;
+  width: 70px;
+  text-align: right;
+}
+.reabastecimiento-item .sin-stock {
+  color: #e4392e;
+  font-weight: bold;
+  width: 70px;
+  text-align: right;
+}

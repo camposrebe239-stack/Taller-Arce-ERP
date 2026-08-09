@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Iniciar sesión · Taller AC</title>
+  <link rel="stylesheet" href="../CSS/Login.css">
+</head>
+<body>
+ 
+  <div class="login-caja">
+ 
+    <h1>Taller Arce</h1>
+    <p>Ingresá con tu usuario y contraseña</p>
+ 
+    <!-- El "id" es como el nombre de este formulario, para que el JS lo encuentre -->
+    <form id="formLogin">
+ 
+      <label for="usuario">Usuario</label>
+      <input type="text" id="usuario" placeholder="usuario">
+ 
+      <label for="clave">Contraseña</label>
+      <input type="password" id="clave" placeholder="••••••••">
+ 
+      <!-- Acá vamos a mostrar el mensaje de error si algo está mal -->
+      <p id="mensajeError"></p>
+ 
+      <button type="submit">Ingresar</button>
+ 
+    </form>
+ 
+  </div>
+ 
+  <!-- Acá conectamos el archivo de lógica (JavaScript) -->
+  <script src="../Login.js"></script>
+</body>
+</html>

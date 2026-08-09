@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Facturación · Taller ARCE</title>
+<link rel="stylesheet" href="../CSS/Modulos.css">
+</head>
+<body>
+
+<div class="app">
+
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      
+      <div class="sidebar-brand-text">
+        <h2>Taller ARCE</h2>
+      </div>
+    </div>
+    <div class="hazard-strip"></div>
+
+    <nav class="sidebar-nav">
+      <a href="dashboard.html" class="nav-link">
+        <svg class="icon" width="17" height="17" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg>
+        Inicio
+      </a>
+
+      <div class="nav-section-title">Módulos</div>
+
+      <a href="dashboard.html" class="nav-link" id="navDashboard">
+        <svg class="icon" width="17" height="17" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>
+        Dashboard
+      </a>
+
+      <a href="ventas.html" class="nav-link">
+        <svg class="icon" width="17" height="17" viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        Ventas
+        <span class="nav-badge-proceso">PROCESO</span>
+      </a>
+
+      <a href="facturacion.html" class="nav-link active">
+        <svg class="icon" width="17" height="17" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 15h6M9 11h6"/></svg>
+        Facturación
+        <span class="nav-badge-proceso">PROCESO</span>
+      </a>
+
+      <a href="inventario.html" class="nav-link">
+        <svg class="icon" width="17" height="17" viewBox="0 0 24 24"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.27 6.96L12 12.01l8.73-5.05M12 22.08V12"/></svg>
+        Inventario
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <div class="avatar" id="userAvatar">U</div>
+        <div class="sidebar-user-info">
+          <strong id="userName">Usuario</strong>
+          <span id="userRolTexto">Administrador</span>
+        </div>
+      </div>
+      <button class="btn btn-ghost btn-block btn-sm" id="btnCerrarSesion">Cerrar sesión</button>
+    </div>
+  </aside>
+
+  <div class="main">
+    <div class="topbar">
+      <button class="hamburger" id="hamburgerBtn" aria-label="Abrir menú">
+        <svg class="icon" width="18" height="18" viewBox="0 0 24 24"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <div class="breadcrumb">
+        <a href="dashboard.html">Inicio</a>
+        <span class="sep">›</span>
+        <span class="crumb-current">Facturación</span>
+      </div>
+    </div>
+
+    <div class="page">
+      <div class="dev-mensaje">
+        <h1>Módulo de Facturación</h1>
+        <span class="dev-badge">● En desarrollo</span>
+        <p>Este módulo está siendo desarrollado y estará disponible en la próxima versión del sistema ERP.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  var usuario = localStorage.getItem('usuario');
+  var rol = localStorage.getItem('rol');
+  if (!usuario) { window.location.href = 'index.html'; }
+  document.getElementById('userName').textContent = usuario;
+  document.getElementById('userAvatar').textContent = usuario.charAt(0).toUpperCase();
+  document.getElementById('userRolTexto').textContent = rol || 'Usuario';
+
+  // solo el Administrador ve el link a Dashboard en el sidebar
+  if (rol !== 'Administrador') {
+    document.getElementById('navDashboard').style.display = 'none';
+  }
+
+  document.getElementById('hamburgerBtn').addEventListener('click', function () {
+    document.getElementById('sidebar').classList.toggle('oculta');
+    document.querySelector('.main').classList.toggle('expandido');
+  });
+
+  document.getElementById('btnCerrarSesion').addEventListener('click', function () {
+    localStorage.removeItem('usuario');
+    localStorage.removeItem('rol');
+    window.location.href = 'index.html';
+  });
+</script>
+</body>
+</html>

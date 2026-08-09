@@ -1,0 +1,86 @@
+
+/* ---------- toda la página ---------- */
+body {
+  margin: 0;
+  height: 100vh;
+ 
+  /* fondo oscuro */
+  background-color: #131013;
+ 
+  /* centra la caja de login en el medio de la pantalla */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+ 
+  font-family: Arial, sans-serif;
+  color: #f4edea; /* texto claro, para que se lea sobre el fondo oscuro */
+}
+ 
+/* ---------- la caja blanca (oscura) del login ---------- */
+.login-caja {
+  background-color: #1f1a1d;
+  padding: 32px;
+  border-radius: 12px;
+  width: 320px;
+  border: 1px solid #332b2e;
+}
+ 
+.login-caja h1 {
+  margin: 0 0 4px 0;
+  font-size: 22px;
+  text-align: center;
+}
+ 
+.login-caja p {
+  margin: 0 0 20px 0;
+  text-align: center;
+  color: #9c8f92; /* gris claro para el subtítulo */
+  font-size: 13px;
+}
+ 
+/* ---------- el formulario ---------- */
+label {
+  display: block;       /* que cada label ocupe su propia línea */
+  font-size: 12px;
+  margin-bottom: 6px;
+  color: #9c8f92;
+}
+ 
+input {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 16px;
+  background-color: #171315;
+  border: 1px solid #332b2e;
+  border-radius: 6px;
+  color: #f4edea;
+  box-sizing: border-box; /* para que el padding no rompa el ancho */
+}
+ 
+input:focus {
+  outline: none;
+  border-color: #ff7a1a; /* naranja del taller, al hacer click en el campo */
+}
+ 
+button {
+  width: 100%;
+  padding: 11px;
+  background-color: #ff7a1a; /* naranja del taller */
+  color: #1a0d02;
+  border: none;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+}
+ 
+button:hover {
+  background-color: #e85d04; /* naranja un poco más oscuro al pasar el mouse */
+}
+ 
+/* ---------- mensaje de error ---------- */
+#mensajeError {
+  color: #e4392e; /* rojo */
+  font-size: 12px;
+  margin: -8px 0 12px 0;
+  display: none; /* arranca oculto, el JS lo muestra solo si hay error */
+}
